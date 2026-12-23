@@ -16,6 +16,11 @@ This repository is intentionally a marketplace/catalog repository, not the
 plugin implementation itself. Plugin source lives in the referenced plugin
 repositories.
 
+The Work with Alloy plugin uses browser sign-in (OAuth) only. Choose your
+organization in Alloy and approve access to your personal Ally. After upgrading
+from a token-based version, sign in again. For Hermes and other MCP clients,
+see the [OAuth and PAT instructions](https://alloy.cx/docs/reference/tech-docs/hosted-mcp).
+
 ## Claude Code
 
 Add this marketplace to Claude Code:
@@ -29,6 +34,8 @@ Install Work with Alloy:
 ```bash
 /plugin install work-with-alloy@alloy-marketplace
 ```
+
+Restart Claude Code, run `/mcp`, select Alloy and choose **Authenticate**.
 
 Claude marketplace metadata lives in:
 
@@ -44,14 +51,15 @@ Codex marketplace metadata is tracked separately:
 .agents/plugins/marketplace.json
 ```
 
-Add this marketplace to Codex:
+Add the marketplace, install the plugin and sign in from your terminal.
 
 ```bash
 codex plugin marketplace add Alloy-Systems/alloy-marketplace
+codex plugin add work-with-alloy@alloy-marketplace
+codex mcp login alloy
 ```
 
-Codex 0.125.0 successfully lists and installs `work-with-alloy` from this
-marketplace through the app-server plugin install path.
+After approving access in the browser, restart Codex.
 
 ## Plugins
 
